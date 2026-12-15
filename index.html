@@ -48,6 +48,11 @@
       line-height: 1.35;
     }
 
+    .aviso-video {
+      margin-top: 10px;
+      font-size: 17px;
+    }
+
     .video-section {
       width: 100%;
       margin: 10px auto 0;
@@ -192,6 +197,19 @@
         Acá va el video (VSL).<br>Pegar el código del player vturb / Panda Video.
       </div>
       <!-- FIN DEL PLAYER -->
+
+      <div class="banner aviso-video">
+        <p><strong>365</strong> personas están viendo este video.</p>
+        <p>Debido a la alta demanda de accesos, garantizamos la presentación solo hasta: <strong id="fecha-limite">15/12/2026</strong></p>
+      </div>
+      <script>
+        (function () {
+          var d = new Date();
+          var dd = String(d.getDate()).padStart(2, '0');
+          var mm = String(d.getMonth() + 1).padStart(2, '0');
+          document.getElementById('fecha-limite').textContent = dd + '/' + mm + '/' + d.getFullYear();
+        })();
+      </script>
 
       <div class="cta-section" id="cta">
         <p class="cta-price-old">De AR$ 47.990</p>
