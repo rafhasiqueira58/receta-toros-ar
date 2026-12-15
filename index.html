@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Truco de la Sal Fermentada</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- ============================================================
+       CONFIGURACIÓN (editar solo esto)
+       - CHECKOUT_URL: link del checkout de Cakto (producto en dólar)
+       - CTA_DELAY_SECONDS: segundo del video en que aparece el botón
+         (en la VSL el botón entra en la "Chamada", ~8:45 = 525 s)
+       ============================================================ -->
+  <script>
+    window.PAGE_CONFIG = {
+      CHECKOUT_URL: "https://pay.cakto.com.br/COLOCAR-LINK-DEL-CHECKOUT",
+      CTA_DELAY_SECONDS: 525
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .banner {
+      width: 100%;
+      background-color: #8B0000;
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    .banner p {
+      margin: 4px 0;
+      line-height: 1.35;
+    }
+
+    .video-section {
+      width: 100%;
+      margin: 10px auto 0;
+      background: #ffffff;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Espacio del video: reemplazar el bloque .video-placeholder
+       por el código de inserción del player (vturb / Panda Video). */
+    .video-placeholder {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      background: #111111;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 15px;
+      padding: 20px;
+    }
+
+    .cta-section {
+      display: none;
+      width: 100%;
+      max-width: 600px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+      text-align: center;
+    }
+
+    .cta-section.visible {
+      display: block;
+      animation: aparecer 0.5s ease-out;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .cta-price-old {
+      color: #666666;
+      text-decoration: line-through;
+      font-size: 16px;
+      margin: 0 0 4px;
+    }
+
+    .cta-price {
+      color: #8B0000;
+      font-size: 30px;
+      font-weight: bold;
+      margin: 0 0 12px;
+    }
+
+    .cta-button {
+      display: block;
+      width: 100%;
+      background: #1aa34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 18px 14px;
+      border-radius: 8px;
+      box-shadow: 0 4px 0 #13803a;
+      animation: pulso 1.6s infinite;
+    }
+
+    .cta-button:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #13803a;
+    }
+
+    @keyframes pulso {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .cta-info {
+      font-size: 13px;
+      color: #444444;
+      margin: 12px 0 0;
+      line-height: 1.5;
+    }
+
+    .footer {
+      width: 100%;
+      max-width: 800px;
+      margin: 40px auto 0;
+      padding: 20px 14px 30px;
+      text-align: center;
+      font-size: 11px;
+      color: #888888;
+      line-height: 1.5;
+      border-top: 1px solid #eeeeee;
+    }
+
+    .footer a {
+      color: #888888;
+    }
+
+    @media (max-width: 600px) {
+      .banner {
+        padding: 9px 10px;
+        font-size: 14px;
+      }
+
+      .cta-price {
+        font-size: 26px;
+      }
+
+      .cta-button {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">
+    <p>
+      <strong>⚠️ Mirá este video hasta el final.</strong>
+    </p>
+    <p>
+      El precio especial es solo para quienes ven la presentación completa.
+    </p>
+  </div>
+
+  <main class="video-section">
+    <div class="video-wrapper">
+
+      <!-- REEMPLAZAR ESTE BLOQUE POR EL PLAYER DE LA VSL -->
+      <div class="video-placeholder" id="video-placeholder">
+        Acá va el video (VSL).<br>Pegar el código del player vturb / Panda Video.
+      </div>
+      <!-- FIN DEL PLAYER -->
+
+      <div class="cta-section" id="cta">
+        <p class="cta-price-old">De AR$ 47.990</p>
+        <p class="cta-price">Hoy: AR$ 14.990</p>
+        <a class="cta-button" id="cta-button" href="#">¡QUIERO EL TRUCO AHORA!</a>
+        <p class="cta-info">
+          🔒 Pago 100% seguro · Mercado Pago o tarjeta<br>
+          ✅ Garantía de 7 días: si no notás diferencia, te devolvemos tu dinero<br>
+          📩 Lo recibís en tu e-mail en 2 minutos
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Este producto es una guía informativa de recetas caseras y no reemplaza la consulta médica.
+      Los resultados pueden variar de una persona a otra. Si tomás medicación o tenés algún problema
+      de salud, consultá a tu médico antes de cambiar tu alimentación.
+    </p>
+    <p>
+      Este sitio no forma parte de Facebook ni de Meta Platforms, Inc.
+    </p>
+    <p>
+      <a href="#">Términos de uso</a> · <a href="#">Política de privacidad</a>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var cfg = window.PAGE_CONFIG || {};
+      var cta = document.getElementById('cta');
+      var btn = document.getElementById('cta-button');
+
+      // Pasa los UTM y parámetros de la URL al checkout (para UTMify)
+      function checkoutConParametros() {
+        var base = cfg.CHECKOUT_URL || '#';
+        var params = window.location.search;
+        if (!params || base === '#') return base;
+        return base + (base.indexOf('?') === -1 ? params : '&' + params.slice(1));
+      }
+      btn.href = checkoutConParametros();
+
+      // Muestra el botón después de X segundos en la página
+      // (si el visitante vuelve, se muestra al instante)
+      var KEY = 'cta_visto_truco_sal';
+      var yaVisto = false;
+      try { yaVisto = localStorage.getItem(KEY) === '1'; } catch (e) {}
+
+      function mostrar() {
+        cta.classList.add('visible');
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      }
+
+      if (yaVisto) {
+        mostrar();
+      } else {
+        setTimeout(mostrar, (cfg.CTA_DELAY_SECONDS || 525) * 1000);
+      }
+    })();
+  </script>
+
+</body>
+</html>
