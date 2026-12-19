@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>¡Espera! Tu pedido aún no termina</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;font-family:Arial,sans-serif;color:#222}
+.banner{background:#8B0000;color:#fff;text-align:center;padding:12px 14px;font-weight:bold;font-size:17px;line-height:1.35}
+.banner small{display:block;font-weight:normal;font-size:14px;margin-top:4px}
+.progreso{max-width:640px;margin:14px auto 0;padding:0 16px}
+.progreso .barra{height:10px;background:#eee;border-radius:6px;overflow:hidden}
+.progreso .barra span{display:block;height:100%;background:#1db954}
+.progreso p{font-size:13px;color:#666;text-align:center;margin:6px 0 0}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:26px;line-height:1.25;text-align:center;margin:10px 0 14px;color:#111}
+h1 .rojo{color:#c00}
+.sub{font-size:18px;line-height:1.5;text-align:center;color:#333;margin:0 0 18px}
+.portada{width:210px;height:290px;margin:10px auto 22px;border-radius:6px 14px 14px 6px;background:linear-gradient(135deg,#2a0000,#8B0000 60%,#c41e1e);box-shadow:8px 10px 22px rgba(0,0,0,.35),inset 8px 0 0 rgba(0,0,0,.25);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px}
+.portada .icono{font-size:46px;margin-bottom:10px}
+.portada .titulo{font-size:22px;font-weight:bold;line-height:1.15;text-transform:uppercase}
+.portada .linea{width:60px;height:3px;background:#ffd400;margin:12px auto}
+.portada .tag{font-size:12px;letter-spacing:1px;color:#ffd400;text-transform:uppercase}
+.texto p{font-size:17px;line-height:1.6;margin:0 0 14px}
+.lista{list-style:none;padding:0;margin:6px 0 20px}
+.lista li{font-size:17px;line-height:1.5;padding:8px 0 8px 32px;position:relative;border-bottom:1px solid #f0f0f0}
+.lista li:before{content:"✅";position:absolute;left:0;top:8px}
+.precio{text-align:center;margin:18px 0 8px}
+.precio .de{font-size:18px;color:#888;text-decoration:line-through}
+.precio .hoy{font-size:40px;font-weight:bold;color:#1a8f3c;margin-top:2px}
+.precio .nota{font-size:14px;color:#666;margin-top:4px}
+#btn-aceptar{display:none;background:#1db954;color:#fff;text-decoration:none;text-align:center;font-size:21px;font-weight:bold;padding:18px 14px;border-radius:10px;margin:18px 0 12px;box-shadow:0 5px 0 #138a3c;animation:pulso 1.6s infinite}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+#btn-rechazar{display:block;text-align:center;color:#888;font-size:14px;text-decoration:underline;margin:12px 0 0;padding:8px}
+.seguro{text-align:center;font-size:13px;color:#777;margin-top:14px;line-height:1.5}
+.aviso{background:#fff7d6;border:1px solid #f1d36b;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.5;margin:0 0 18px;text-align:center}
+footer{text-align:center;font-size:12px;color:#999;padding:20px 16px 30px;line-height:1.5;border-top:1px solid #eee}
+</style>
+
+</head>
+<body data-etapa="up1">
+<div class="banner">⚠️ ¡ESPERA! Tu compra todavía no terminó.<small>No cierres esta página: esta oferta aparece una sola vez.</small></div>
+<div class="progreso">
+  <div class="barra"><span style="width:40%"></span></div>
+  <p>Paso 2 de 5: personalizando tu pedido</p>
+</div>
+<div class="wrap">
+  <h1>Haz que el efecto dure. <span class="rojo">No solo esta semana: 60 días.</span></h1>
+  <p class="sub">Ya tienes el truco. Ahora la pregunta es: ¿quieres que funcione unas noches, o quieres volver a ser el toro de la casa para siempre?</p>
+  <div class="portada"><div class="icono">🐂</div><div class="titulo">Protocolo Toro 60 Días</div><div class="linea"></div><div class="tag">Continuación del truco</div></div>
+  <div class="texto"><p>El cuerpo se acostumbra. Por eso muchos hombres sienten la diferencia las primeras semanas y después vuelven a como estaban.</p><p>El <b>Protocolo Toro 60 Días</b> es la continuación del Truco de la Sal Fermentada: un plan día por día para que la energía y las ganas sigan arriba mes tras mes.</p></div>
+  <ul class="lista"><li>Calendario de 60 días, día por día</li><li>Recetas nuevas para que el cuerpo no se acostumbre</li><li>Qué hacer en las semanas de más cansancio</li><li>Cómo mantener la energía sin depender de nada</li></ul>
+  <div class="precio"><div class="hoy">$9,90</div><div class="nota">Pago único · Se suma a tu pedido con un clic · Acceso inmediato</div></div>
+  <a id="btn-aceptar" href="#">SÍ, QUIERO EL PROTOCOLO TORO 👉</a>
+  <a id="btn-rechazar" href="/obrigado">No, gracias. Me conformo con el truco básico.</a>
+  <p class="seguro">🔒 Pago 100% seguro · Garantía de 7 días · El valor se convierte automáticamente a la moneda de tu país</p>
+</div>
+<footer>Este producto no sustituye el consejo médico. Si tienes presión alta, problemas del corazón o tomas medicamentos, consulta a tu médico antes de cambiar tu alimentación.<br>Este sitio no forma parte de Facebook ni de Meta Platforms, Inc.</footer>
+
+<script src="/funil-config.js"></script>
+<script>
+(function(){
+  var etapa = document.body.getAttribute('data-etapa');
+  var cfg = (window.FUNIL || {})[etapa] || {};
+  var qs = window.location.search || '';
+  function conQS(url){
+    if(!url) return url;
+    if(!qs) return url;
+    return url + (url.indexOf('?') > -1 ? '&' + qs.slice(1) : qs);
+  }
+  var btn = document.getElementById('btn-aceptar');
+  var no = document.getElementById('btn-rechazar');
+  if (cfg.aceptar && cfg.aceptar.trim() !== '') {
+    btn.href = conQS(cfg.aceptar.trim());
+    btn.style.display = 'block';
+  } else {
+    btn.style.display = 'none';
+  }
+  no.href = conQS(cfg.siguiente || '/obrigado');
+})();
+</script>
+
+</body>
+</html>
