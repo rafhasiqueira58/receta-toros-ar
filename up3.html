@@ -79,5 +79,61 @@ footer{text-align:center;font-size:12px;color:#999;padding:20px 16px 30px;line-h
 })();
 </script>
 
+
+<style>
+#pop-fondo{position:fixed;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999;opacity:0;transition:opacity .25s ease}
+#pop-fondo.abierto{display:flex}
+#pop-fondo.visible{opacity:1}
+#pop{background:#fff;max-width:420px;width:100%;border-radius:18px;padding:26px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;transform:translateY(20px) scale(.97);transition:transform .25s ease;position:relative}
+#pop-fondo.visible #pop{transform:none}
+#pop .etiqueta{display:inline-block;background:#fff1f1;color:#c00;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border-radius:30px;margin-bottom:12px}
+#pop h2{font-size:23px;line-height:1.25;margin:0 0 10px;color:#111}
+#pop h2 span{color:#c00}
+#pop p{font-size:16px;line-height:1.5;color:#444;margin:0 0 14px}
+#pop .precios{margin:6px 0 4px}
+#pop .precios .de{font-size:16px;color:#999;text-decoration:line-through;margin-right:8px}
+#pop .precios .hoy{font-size:36px;font-weight:bold;color:#1a8f3c}
+#pop .ahorro{font-size:13px;color:#1a8f3c;font-weight:bold;margin-bottom:14px}
+#pop .incluye{text-align:left;background:#f7f7f7;border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px;line-height:1.6;color:#333}
+#pop-aceptar{display:block;background:#1db954;color:#fff;text-decoration:none;font-size:19px;font-weight:bold;padding:16px 12px;border-radius:12px;box-shadow:0 5px 0 #138a3c;animation:pulso 1.6s infinite}
+#pop-rechazar{display:block;color:#999;font-size:13px;text-decoration:underline;margin-top:14px;padding:6px}
+#pop .ultima{font-size:12px;color:#888;margin-top:10px}
+</style>
+<div id="pop-fondo" role="dialog" aria-modal="true">
+  <div id="pop">
+    <div class="etiqueta">⚠️ Espera, antes de irte</div>
+    <h2>Entiendo… pero no te vayas <span>con las manos vacías.</span></h2>
+    <p>Sé que $19,90 puede ser mucho ahora. Pero si te vas así, vuelves a lo mismo: <b>terminar en dos minutos</b> y verla quedarse con las ganas.</p>
+    <p>Por eso te separé <b>solo las 3 técnicas que más funcionan</b> para aguantar más, por menos de la mitad:</p>
+    <div class="incluye">✅ Las 3 técnicas principales del Método Durar Más<br>✅ Explicadas en pocos minutos<br>✅ Para usar esta misma noche</div>
+    <div class="precios"><span class="de">$19,90</span><span class="hoy">$9,90</span></div>
+    <div class="ahorro">Ahorras 50% · Solo en esta pantalla</div>
+    <a id="pop-aceptar" href="#">SÍ, QUIERO DURAR MÁS POR $9,90 👉</a>
+    <a id="pop-rechazar" href="/obrigado">No, prefiero seguir terminando rápido.</a>
+    <div class="ultima">Si cierras esta ventana, esta oferta desaparece.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var F = window.FUNIL || {};
+  var d = F.down1 || {};
+  var qs = window.location.search || '';
+  function conQS(u){ if(!u||!qs) return u; return u + (u.indexOf('?')>-1 ? '&'+qs.slice(1) : qs); }
+  var fondo = document.getElementById('pop-fondo');
+  var no = document.getElementById('btn-rechazar');
+  var acc = document.getElementById('pop-aceptar');
+  var rech = document.getElementById('pop-rechazar');
+  rech.href = conQS(d.siguiente || '/obrigado');
+  var tieneLink = d.aceptar && d.aceptar.trim() !== '';
+  if (tieneLink) acc.href = conQS(d.aceptar.trim());
+  no.addEventListener('click', function(e){
+    if (!tieneLink) return; // sin link del downsell: sigue directo
+    e.preventDefault();
+    fondo.classList.add('abierto');
+    requestAnimationFrame(function(){ fondo.classList.add('visible'); });
+    document.body.style.overflow = 'hidden';
+  });
+})();
+</script>
 </body>
 </html>

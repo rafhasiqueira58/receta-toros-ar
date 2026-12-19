@@ -9,7 +9,7 @@
 window.FUNIL = {
   up1:   { aceptar: "", siguiente: "/up2" },
   up2:   { aceptar: "", siguiente: "/up3" },
-  up3:   { aceptar: "", siguiente: "/down1" },
-  down1: { aceptar: "", siguiente: "/obrigado" }
+  up3:   { aceptar: "", siguiente: "/obrigado" },  // si dice "No, gracias" aparece el pop-up del down1
+  down1: { aceptar: "", siguiente: "/obrigado" }   // link del down1 = botón verde del pop-up
 };
 window.SOPORTE_EMAIL = "COLOCAR-EMAIL-DE-SOPORTE";
