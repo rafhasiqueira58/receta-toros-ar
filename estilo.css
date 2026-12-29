@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap');
+:root{--verde:#17493b;--verde2:#0f362b;--tinta:#17231f;--texto:#4a5953;--linea:#dbe4df;--fondo:#f3f7f5;--limon:#f2cf3f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Figtree,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--texto);background:#fff}
+h1,h2,h3{font-family:Bitter,Georgia,serif;color:var(--tinta);line-height:1.18;margin:0;text-wrap:balance}
+p{margin:0}
+.ancho{max-width:1080px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--linea)}
+header .ancho{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px}
+.marca{font-family:Bitter,Georgia,serif;font-weight:700;font-size:18px;color:var(--verde);text-decoration:none}
+.nav{display:flex;gap:26px}
+.nav a{color:var(--texto);text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover{color:var(--verde)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--limon);outline-offset:3px;border-radius:6px}
+.btn{display:inline-block;background:var(--verde);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 28px;border-radius:10px;transition:background .15s}
+.btn:hover{background:var(--verde2)}
+.hero{background:var(--fondo)}
+.hero .ancho{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hero h1{font-size:46px;letter-spacing:-.01em;margin-bottom:18px}
+.hero p{font-size:19px;max-width:32em;margin-bottom:28px}
+.hero .chico{font-size:15px;margin:16px 0 0}
+.hero svg{width:100%;max-width:400px;height:auto;display:block;margin:0 auto}
+section{padding:72px 0}
+section h2{font-size:32px;margin-bottom:28px}
+.incluye{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:0;padding:0;list-style:none}
+.incluye li:last-child{grid-column:1/-1}
+.incluye li{border-top:1px solid var(--linea);padding:22px 0}
+.incluye h3{font-size:19px;margin-bottom:6px}
+.como{background:var(--fondo)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:0;padding:0;list-style:none;counter-reset:p}
+.pasos li{counter-increment:p}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--limon);color:var(--tinta);font-weight:700;margin-bottom:14px}
+.pasos h3{font-size:19px;margin-bottom:6px}
+.compra{display:grid;grid-template-columns:1.2fr .8fr;background:var(--verde);border-radius:20px;color:#d5e5de;overflow:hidden}
+.compra>div{padding:44px}
+.compra h2{color:#fff;margin-bottom:14px}
+.compra ul{margin:20px 0 0;padding-left:20px}
+.compra li{margin-bottom:6px}
+.caja{background:var(--verde2);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.precio{font-family:Bitter,Georgia,serif;font-size:60px;font-weight:700;line-height:1;color:#fff}
+.precio small{font-size:20px}
+.caja p{font-size:15px;margin-top:10px}
+#comprar{display:none;background:var(--limon);color:var(--tinta);margin-top:22px}
+#comprar:hover{background:#ffdf59}
+.salud{border-left:4px solid var(--limon);background:var(--fondo);padding:20px 24px;margin-top:32px;font-size:16px}
+.salud b{color:var(--tinta)}
+.faq{padding-top:0}
+.faq .ancho>div{max-width:760px}
+details{border-top:1px solid var(--linea)}
+details:last-child{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;padding:18px 0;font-weight:600;color:var(--tinta)}
+details p{padding:0 0 20px}
+footer{background:var(--fondo);border-top:1px solid var(--linea);padding:36px 0;font-size:14px}
+footer p+p{margin-top:8px}
+footer a{color:var(--verde)}
+.texto{max-width:760px;padding-top:56px;padding-bottom:72px}
+.texto h1{font-size:38px;margin-bottom:22px}
+.texto h2{font-size:21px;margin:32px 0 8px}
+.texto p+p{margin-top:12px}
+.texto ul{padding-left:20px}
+.texto li{margin-bottom:6px}
+.aviso{background:var(--fondo);border-left:4px solid var(--verde);padding:20px 24px;color:var(--tinta)}
+@media(max-width:800px){
+ body{font-size:16px}.nav{display:none}
+ .hero .ancho{grid-template-columns:1fr;gap:36px;padding-top:44px;padding-bottom:48px}
+ .hero h1{font-size:34px}.hero p{font-size:17px}.hero svg{max-width:270px}
+ section{padding:52px 0}.faq{padding-top:0}section h2{font-size:27px;margin-bottom:22px}
+ .incluye,.pasos,.compra{grid-template-columns:1fr}.pasos{gap:28px}
+ .compra>div{padding:32px 24px}.texto h1{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
