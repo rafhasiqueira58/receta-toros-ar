@@ -25,10 +25,14 @@
   var fondo = $('pop-fondo');
   if (fondo) {
     $('pop-rechazar').href = conQS(d.siguiente || '/funil/obrigado');
-    var hay = boton($('pop-aceptar'), d.aceptar);
+    var acc = $('pop-aceptar');
+    if (!boton(acc, d.aceptar)) {   // sem link ainda: mostra o botão e avisa ao clicar
+      acc.style.display = 'block';
+      acc.addEventListener('click', function(e){ e.preventDefault(); acc.textContent = 'Link de pago pendiente'; });
+    }
     var abrir = function(){ fondo.classList.add('abierto'); document.body.style.overflow='hidden'; $('pop-aceptar').focus({preventScroll:true}); };
-    no.addEventListener('click', function(e){ if (hay) { e.preventDefault(); abrir(); } });
-    if (hay && /[?&]pop=1/.test(qs)) abrir();
+    no.addEventListener('click', function(e){ e.preventDefault(); abrir(); });
+    if (/[?&]pop=1/.test(qs)) abrir();
   }
 
   // Cronômetro: não reinicia ao recarregar e NUNCA muda de página sozinho.
