@@ -221,10 +221,22 @@
     <div class="video-wrapper">
 
       <div class="video-frame">
-      <!-- REEMPLAZAR ESTE BLOQUE POR EL PLAYER DE LA VSL -->
-      <div class="video-placeholder" id="video-placeholder">
-        Video en preparación
-      </div>
+      <!-- PLAYER DE LA VSL -->
+      <div data-vsl="wNTRZiYCSUam" id="vsl" style="width:100%;max-width:400px;margin:0 auto;--r:0px"></div>
+      <script async src="https://videos.oclubedasofertas.com.br/p/v1/player.js"></script>
+      <script>
+      // El player sigue la proporción 3:4 del marco (el video es 9:16)
+      (function () {
+        var host = document.getElementById('vsl'), n = 0;
+        (function ajustar() {
+          var r = host.shadowRoot;
+          if (!r || !r.querySelector('.w')) { if (n++ < 600) setTimeout(ajustar, 50); return; }
+          var st = document.createElement('style');
+          st.textContent = '.w:not(:fullscreen){aspect-ratio:3/4!important}.w:not(:fullscreen) video{object-fit:cover!important}';
+          r.appendChild(st);
+        })();
+      })();
+      </script>
       <!-- FIN DEL PLAYER -->
       </div>
 
