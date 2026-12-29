@@ -58,12 +58,28 @@
       margin: 0 auto;
     }
 
+    /* Marco del video: proporción 3:4, máximo 400px de ancho */
+    .video-frame {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-frame > * {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+
     /* Espacio del video: reemplazar el bloque .video-placeholder
        por el código de inserción del player (vturb / Panda Video). */
     .video-placeholder {
       width: 100%;
-      max-width: 400px;
-      aspect-ratio: 9 / 16;
+      height: 100%;
       margin: 0 auto;
       background: #111111;
       color: #ffffff;
@@ -204,11 +220,13 @@
   <main class="video-section">
     <div class="video-wrapper">
 
+      <div class="video-frame">
       <!-- REEMPLAZAR ESTE BLOQUE POR EL PLAYER DE LA VSL -->
       <div class="video-placeholder" id="video-placeholder">
         Video en preparación
       </div>
       <!-- FIN DEL PLAYER -->
+      </div>
 
 
       <div class="cta-section" id="cta">
