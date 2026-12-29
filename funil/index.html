@@ -174,9 +174,16 @@
 <body>
 
   <div class="banner aviso-video">
-    <p><strong>⚠️ Mira este video hasta el final.</strong></p>
-    <p>El precio especial es solo para quienes ven la presentación completa.</p>
+    <p><strong><span id="conteo-vivo">365</span> personas están viendo este video.</strong></p>
+    <p>Debido a la alta demanda de accesos, garantizamos la presentación solo hasta: <strong><span id="fecha-limite"></span></strong></p>
   </div>
+  <script>
+  (function(){
+    var hoy = new Date();
+    var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    document.getElementById('fecha-limite').textContent = hoy.getDate() + ' de ' + meses[hoy.getMonth()] + ' de ' + hoy.getFullYear();
+  })();
+  </script>
 
   <main class="video-section">
     <div class="video-wrapper">
