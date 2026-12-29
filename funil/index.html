@@ -191,16 +191,22 @@
       line-height: 1.5;
     }
 
+    /* Oculto hasta que aparecen el precio y el botón */
     .footer {
+      display: none;
       width: 100%;
       max-width: 800px;
-      margin: 40px auto 0;
-      padding: 20px 14px 30px;
+      margin: 140px auto 0;
+      padding: 16px 14px 24px;
       text-align: center;
-      font-size: 11px;
+      font-size: 10px;
       color: #888888;
       line-height: 1.5;
       border-top: 1px solid #eeeeee;
+    }
+
+    .footer.visible {
+      display: block;
     }
 
     .footer a {
@@ -291,7 +297,7 @@
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="pie">
     <p>
       Este producto es una guía informativa de recetas caseras y no reemplaza la consulta médica.
       Los resultados pueden variar de una persona a otra. Si tomas medicación o tienes algún problema
@@ -327,6 +333,7 @@
         if (listo) return;
         listo = true;
         cta.classList.add('visible');
+        document.getElementById('pie').classList.add('visible');
       }
       (function conectar() {
         var v = host.shadowRoot && host.shadowRoot.querySelector('video');
