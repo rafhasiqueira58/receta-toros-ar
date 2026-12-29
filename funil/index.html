@@ -94,11 +94,11 @@
       margin: 0 auto;
     }
 
-    /* Marco del video: proporción 3:4, máximo 400px de ancho */
+    /* Marco del video: proporción 2:3, máximo 400px de ancho */
     .video-frame {
       width: 100%;
       max-width: 400px;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 2 / 3;
       margin: 0 auto;
       overflow: hidden;
       display: flex;
@@ -261,14 +261,14 @@
       <div data-vsl="wNTRZiYCSUam" id="vsl" style="width:100%;max-width:400px;margin:0 auto;--r:0px"></div>
       <script async src="https://videos.oclubedasofertas.com.br/p/v1/player.js"></script>
       <script>
-      // El player sigue la proporción 3:4 del marco (el video es 9:16)
+      // El player sigue la proporción 2:3 del marco; se alinea arriba para no cortar las tarjetas ni los subtítulos
       (function () {
         var host = document.getElementById('vsl'), n = 0;
         (function ajustar() {
           var r = host.shadowRoot;
           if (!r || !r.querySelector('.w')) { if (n++ < 600) setTimeout(ajustar, 50); return; }
           var st = document.createElement('style');
-          st.textContent = '.w:not(:fullscreen){aspect-ratio:3/4!important}.w:not(:fullscreen) video{object-fit:cover!important}';
+          st.textContent = '.w:not(:fullscreen){aspect-ratio:2/3!important}.w:not(:fullscreen) video{object-fit:cover!important;object-position:50% 0!important}';
           r.appendChild(st);
         })();
       })();
