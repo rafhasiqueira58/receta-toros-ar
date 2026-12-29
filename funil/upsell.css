@@ -69,3 +69,15 @@ footer a{color:#665d57!important;display:inline-block;padding:4px 0}
 #pop-rechazar{margin-top:8px}
 @media(max-width:380px){h1{font-size:29px}.garantia{flex-direction:column}}
 #pop{padding:14px 18px 8px}#pop .etiqueta{margin-bottom:8px;padding:5px 14px}#pop h2{font-size:23px;margin-bottom:8px}#pop p{font-size:17px;line-height:1.4;margin-bottom:9px}#pop .incluye{font-size:16px;line-height:1.45;padding:10px 12px}#pop .hoy{font-size:38px}#pop .precios{margin-top:8px}#pop-aceptar{padding:15px 12px;margin-top:10px}#pop-rechazar{margin-top:4px;padding:8px}
+
+/* portadas reales de los productos */
+.libro{margin:26px auto;perspective:1100px}
+.libro img{display:block;width:232px;height:auto;margin:0 auto;border-radius:3px 9px 9px 3px;transform:rotateY(-13deg) rotate(-1deg);box-shadow:0 0 0 1px rgba(255,210,87,.45),-5px 3px 0 #efe3cd,-7px 5px 0 #c9b48f,16px 20px 36px rgba(0,0,0,.6)}
+.libro.dos{display:flex;justify-content:center;gap:18px}
+.libro.dos img{width:140px;margin:0}
+#pop .con-libro{display:flex;align-items:center;justify-content:center;gap:20px}
+#pop .con-libro img{width:62px;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 5px 12px rgba(0,0,0,.4)}
+#pop .con-libro .de{display:block;margin:0}
+.libro{margin-bottom:36px}
+#pop .con-libro{margin-bottom:6px}
+@media(max-height:740px){#pop .con-libro img{display:none}}
