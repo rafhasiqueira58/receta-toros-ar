@@ -1,3 +1,30 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/up1",
+      "destination": "/funil/up1",
+      "permanent": false
+    },
+    {
+      "source": "/up2",
+      "destination": "/funil/up2",
+      "permanent": false
+    },
+    {
+      "source": "/up3",
+      "destination": "/funil/up3",
+      "permanent": false
+    },
+    {
+      "source": "/down1",
+      "destination": "/funil/down1",
+      "permanent": false
+    },
+    {
+      "source": "/obrigado",
+      "destination": "/funil/obrigado",
+      "permanent": false
+    }
+  ]
 }
