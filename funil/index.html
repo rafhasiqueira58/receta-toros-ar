@@ -182,6 +182,22 @@
     var hoy = new Date();
     var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
     document.getElementById('fecha-limite').textContent = hoy.getDate() + ' de ' + meses[hoy.getMonth()] + ' de ' + hoy.getFullYear();
+
+    // Contador dinâmico de viewers
+    var el = document.getElementById('conteo-vivo');
+    var n = 365;
+    var dir = 1; // 1 = subindo, -1 = descendo
+    setInterval(function(){
+      var salto = Math.floor(Math.random() * 3) + 1; // sobe/desce 1, 2 ou 3
+      n += salto * dir;
+      if (n >= 405) dir = -1;
+      if (n <= 340) dir = 1;
+      // pequena chance de inverter direção pra ficar orgânico
+      if (Math.random() < 0.15) dir *= -1;
+      if (n < 340) n = 340;
+      if (n > 410) n = 410;
+      el.textContent = n;
+    }, 3000 + Math.floor(Math.random() * 2000));
   })();
   </script>
 
