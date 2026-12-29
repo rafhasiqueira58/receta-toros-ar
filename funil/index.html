@@ -6,11 +6,47 @@
   <title>El Truco de la Sal Fermentada</title>
   <meta name="robots" content="noindex, nofollow">
 
+  <!-- CARGA RÁPIDA DE LA VSL: pide todo junto apenas entra la persona -->
+  <link rel="preconnect" href="https://videos.oclubedasofertas.com.br" crossorigin>
+  <link rel="preconnect" href="https://videos.oclubedasofertas.com.br">
+  <script>
+  (function () {
+    var B = 'https://videos.oclubedasofertas.com.br', ID = 'wNTRZiYCSUam', ua = navigator.userAgent, hecho = {};
+    var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints > 1 || !/Chrome|Firefox|Edg/.test(ua)));
+    function pre(url, as) {
+      if (hecho[url]) return; hecho[url] = 1;
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = as; l.href = url;
+      if (as === 'fetch') l.crossOrigin = 'anonymous';
+      if (/hls/.test(url)) l.crossOrigin = 'anonymous';
+      document.head.appendChild(l);
+    }
+    function video(master) {
+      var d = master.replace(/master\.m3u8.*$/, ''), n = 0;
+      pre(master, 'fetch');
+      if (apple) return;
+      try { var p = JSON.parse(localStorage.getItem('vsl:r:' + ID) || 'null'); if (p && !p.done && p.t > 5) n = Math.floor(p.t / 6); } catch (e) {}
+      pre(d + '360p/index.m3u8', 'fetch');
+      pre(d + '360p/init_0.mp4', 'fetch');
+      pre(d + '360p/seg_' + ('00' + n).slice(-3) + '.m4s', 'fetch');
+    }
+    pre(B + '/p/v1/player.js', 'script');
+    if (!apple) pre(B + '/p/v1/hls.light.min.js', 'script');
+    video(B + '/v/' + ID + '/1/master.m3u8');
+    // si se cambia el video en el panel, la carpeta cambia: se toma la correcta
+    fetch(B + '/v/' + ID + '/config.json', { credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (c) { if (c && c.src) video(c.src); })
+      .catch(function () {});
+  })();
+  </script>
+
   <!-- O link do checkout fica em /funil/funil-config.js.
-       CTA_DELAY_SECONDS = segundo do vídeo em que o botão aparece. -->
+       CTA_SEGUNDO = segundo DO VÍDEO em que o preço e o botão aparecem.
+       Ex.: 4 min 30 s = 4 * 60 + 30. null = só quando o vídeo termina. -->
   <script src="/funil/funil-config.js"></script>
   <script>
-    window.PAGE_CONFIG = { CHECKOUT_URL: window.CHECKOUT_PRINCIPAL || "", CTA_DELAY_SECONDS: 525 };
+    window.PAGE_CONFIG = { CHECKOUT_URL: window.CHECKOUT_PRINCIPAL || "", CTA_SEGUNDO: null };
   </script>
 
   <style>
@@ -285,22 +321,23 @@
       }
       btn.href = checkoutConParametros();
 
-      // Muestra el botón después de X segundos en la página
-      // (si el visitante vuelve, se muestra al instante)
-      var KEY = 'cta_visto_truco_sal';
-      var yaVisto = false;
-      try { yaVisto = localStorage.getItem(KEY) === '1'; } catch (e) {}
-
+      // El precio y el botón aparecen en el segundo de la oferta (tiempo del video, no de la página)
+      var host = document.getElementById('vsl'), seg = cfg.CTA_SEGUNDO, listo = false;
       function mostrar() {
+        if (listo) return;
+        listo = true;
         cta.classList.add('visible');
-        try { localStorage.setItem(KEY, '1'); } catch (e) {}
       }
-
-      if (yaVisto) {
-        mostrar();
-      } else {
-        setTimeout(mostrar, (cfg.CTA_DELAY_SECONDS || 525) * 1000);
-      }
+      (function conectar() {
+        var v = host.shadowRoot && host.shadowRoot.querySelector('video');
+        if (!v) return setTimeout(conectar, 200);
+        function ver() {
+          var fin = v.duration > 0 && isFinite(v.duration) ? v.duration - 1 : Infinity;
+          if (v.currentTime >= (seg == null ? fin : Math.min(seg, fin))) mostrar();
+        }
+        v.addEventListener('timeupdate', ver);
+        v.addEventListener('ended', mostrar);
+      })();
     })();
   </script>
 
