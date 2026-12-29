@@ -1,10 +1,11 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var etapa = document.body.getAttribute('data-etapa');
-  var F = window.FUNIL || {}, cfg = F[etapa] || {}, d = F.down1 || {};
+  var F = window.FUNIL || {}, cfg = F[etapa] || {}, d = F[(etapa||'').replace('up','down')] || {};
   var qs = location.search || '';
   var previa = /[?&]ver=1(&|$)/.test(qs);   // ?ver=1 = vista previa: mostra os botões mesmo sem link
-  function conQS(u){ return !u||!qs ? u : u + (u.indexOf('?')>-1 ? '&'+qs.slice(1) : qs); }
+  var qsSig = qs.replace(/([?&])pop=1(&|$)/, '$1').replace(/[?&]$/, '');   // pop=1 não passa para a próxima página
+  function conQS(u){ return !u||!qsSig ? u : u + (u.indexOf('?')>-1 ? '&'+qsSig.slice(1) : qsSig); }
   function boton(b, link){
     link = (link||'').trim();
     if (link) b.href = conQS(link);
@@ -21,7 +22,7 @@
     document.body.insertBefore(t, document.body.firstChild);
   }
 
-  // Pop-up do down1 (só no up3, só quando clica em "No, gracias")
+  // Pop-up do downsell (down1 no up1, down2 no up2, down3 no up3), só quando clica em "No, gracias"
   var fondo = $('pop-fondo');
   if (fondo) {
     $('pop-rechazar').href = conQS(d.siguiente || '/funil/obrigado');
